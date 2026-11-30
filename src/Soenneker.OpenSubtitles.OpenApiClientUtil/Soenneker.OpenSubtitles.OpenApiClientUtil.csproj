@@ -45,6 +45,6 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.OpenSubtitles.HttpClients" Version="11.0.181" />
-        <PackageReference Include="Soenneker.OpenSubtitles.OpenApiClient" Version="11.0.71" />
+        <PackageReference Include="Soenneker.OpenSubtitles.OpenApiClient" Version="11.0.72" />
     </ItemGroup>
 </Project>
