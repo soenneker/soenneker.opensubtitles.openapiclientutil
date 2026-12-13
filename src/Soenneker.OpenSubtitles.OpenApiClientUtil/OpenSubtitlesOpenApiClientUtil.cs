@@ -18,9 +18,10 @@ public sealed class OpenSubtitlesOpenApiClientUtil : IOpenSubtitlesOpenApiClient
 
     public OpenSubtitlesOpenApiClientUtil(IOpenSubtitlesOpenApiHttpClient httpClientUtil)
     {
-        _client = new AsyncSingleton<OpenSubtitlesOpenApiClient>(async token =>
+        _client = new AsyncSingleton<OpenSubtitlesOpenApiClient>(httpClientUtil, static async (state, token) =>
         {
-            HttpClient httpClient = await httpClientUtil.Get(token).NoSync();
+            var clientProvider = (IOpenSubtitlesOpenApiHttpClient)state;
+            HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
             var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
 
