@@ -14,6 +14,7 @@ namespace Soenneker.OpenSubtitles.OpenApiClientUtil;
 /// <inheritdoc cref="IOpenSubtitlesOpenApiClientUtil" />
 public sealed class OpenSubtitlesOpenApiClientUtil : IOpenSubtitlesOpenApiClientUtil
 {
+    private static readonly AnonymousAuthenticationProvider _authenticationProvider = new();
     private readonly AsyncSingleton<OpenSubtitlesOpenApiClient> _client;
 
     public OpenSubtitlesOpenApiClientUtil(IOpenSubtitlesOpenApiHttpClient httpClientUtil)
@@ -23,7 +24,7 @@ public sealed class OpenSubtitlesOpenApiClientUtil : IOpenSubtitlesOpenApiClient
             var clientProvider = (IOpenSubtitlesOpenApiHttpClient)state;
             HttpClient httpClient = await clientProvider.Get(token).NoSync();
 
-            var requestAdapter = new HttpClientRequestAdapter(new AnonymousAuthenticationProvider(), httpClient: httpClient);
+            var requestAdapter = new HttpClientRequestAdapter(_authenticationProvider, httpClient: httpClient);
 
             return new OpenSubtitlesOpenApiClient(requestAdapter);
         });
